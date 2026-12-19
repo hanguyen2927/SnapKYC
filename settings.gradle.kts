@@ -27,7 +27,3 @@ include(":app")
 include(":core")
 include(":feature-face")
 include(":feature-scan")
-
-project(":core").projectDir = file("snapkyc.core")
-project(":feature-face").projectDir = file("snapkyc.feature-face")
-project(":feature-scan").projectDir = file("snapkyc.feature-scan")
