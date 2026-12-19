@@ -24,4 +24,6 @@ dependencyResolutionManagement {
 
 rootProject.name = "SnapKYC"
 include(":app")
- 
+include(":core")
+include(":feature-face")
+include(":feature-scan")

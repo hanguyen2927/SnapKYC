@@ -1,4 +1,4 @@
-package com.hanguyen.snapkyc.ui.theme
+package com.hanguyen.snapkyc.core.ui.theme
 
 import androidx.compose.ui.graphics.Color
 
