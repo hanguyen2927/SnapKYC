@@ -1,3 +1,4 @@
 <resources>
     <string name="app_name">SnapKYC</string>
+    <string name="title_feature_scan">feature-scan</string>
 </resources>

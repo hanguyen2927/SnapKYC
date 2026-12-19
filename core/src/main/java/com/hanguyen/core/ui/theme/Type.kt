@@ -1,4 +1,4 @@
-package com.hanguyen.snapkyc.ui.theme
+package com.hanguyen.core.ui.theme
 
 import androidx.compose.material3.Typography
 import androidx.compose.ui.text.TextStyle
