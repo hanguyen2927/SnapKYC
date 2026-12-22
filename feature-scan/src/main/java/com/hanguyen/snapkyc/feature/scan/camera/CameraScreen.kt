@@ -68,8 +68,6 @@ fun CameraScreen(viewModel: CameraViewModel = hiltViewModel()) {
             else -> CameraPermission.PermanentlyDenied
         }
     }
-
-    // Quay lại từ Settings: kiểm tra lại quyền
     LifecycleEventEffect(Lifecycle.Event.ON_RESUME) {
         if (context.hasCameraPermission()) permission = CameraPermission.Granted
     }
