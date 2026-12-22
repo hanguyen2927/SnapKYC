@@ -27,7 +27,7 @@ class FpsCounterTest {
 
     @Test
     fun `first frame returns zero`() {
-        val result = feedFrames(1, 33_333_333, 98_765_432_100_000)
+        val result = feedFrames(1, INTERVAL_30_FPS)
         assertEquals(0f, result)
     }
 
@@ -40,15 +40,13 @@ class FpsCounterTest {
     @Test
     fun `steady 10 fps returns exactly 10`() {
         val result = feedFrames(4, INTERVAL_10_FPS)
-        assertEquals(10f, result, TOLERANCE)
-        // TODO: feedFrames 4 frame với INTERVAL_10_FPS
-        //       kiểm tra = 10f (test này bắt lỗi off-by-one "size - 1")
+        assertEquals(10f, result)
     }
 
     @Test
     fun `long gap returns zero because old frames leave the window`() {
         val count = 5
-        feedFrames(5, INTERVAL_30_FPS)
+        feedFrames(count, INTERVAL_30_FPS)
         val lastFrame = counter.onFrame((count - 1) * INTERVAL_30_FPS + 2 * ONE_SECOND)
         assertEquals(0f, lastFrame)
     }
@@ -56,7 +54,8 @@ class FpsCounterTest {
     @Test
     fun `speed change from 30 to 10 fps ends near 10`() {
         val count = 31
-        feedFrames(count, INTERVAL_30_FPS)
+        val frame30 = feedFrames(count, INTERVAL_30_FPS)
+        assertEquals(30f, frame30, TOLERANCE)
         val startNanos = (count - 1) * INTERVAL_30_FPS + INTERVAL_10_FPS
         val frame10 = feedFrames(10, INTERVAL_10_FPS, startNanos)
         assertEquals(10f, frame10, TOLERANCE)

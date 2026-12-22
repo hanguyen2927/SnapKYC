@@ -14,6 +14,7 @@ import com.hanguyen.snapkyc.feature.scan.navigation.scanScreen
 fun SnapKycNavHost(navController: NavHostController = rememberNavController()) {
     NavHost(navController = navController, startDestination = CAMERA_ROUTE) {
         cameraScreen()
+        // TODO(day 6): Scan → Camera → Face flow
         scanScreen(onContinue = { navController.navigate(FACE_ROUTE) { launchSingleTop = true } })
         faceScreen(onBack = { navController.popBackStack() })
     }

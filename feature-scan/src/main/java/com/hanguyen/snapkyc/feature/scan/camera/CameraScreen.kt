@@ -109,9 +109,11 @@ private fun CameraContent(viewModel: CameraViewModel) {
 
 @Composable
 internal fun CameraPreview(uiState: CameraUiState, modifier: Modifier = Modifier) {
-    Box(modifier
-        .fillMaxSize()
-        .background(Color.Black)) {
+    Box(
+        modifier
+            .fillMaxSize()
+            .background(Color.Black)
+    ) {
         uiState.surfaceRequest?.let {
             CameraXViewfinder(surfaceRequest = it, modifier = Modifier.fillMaxSize())
         }
