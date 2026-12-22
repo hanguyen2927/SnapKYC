@@ -29,7 +29,7 @@ class FrameInfoAnalyzer(
                 )
             }
         } finally {
-            image.close()   // luôn trả "khay" cho camera
+            image.close()
         }
     }
 
