@@ -5,16 +5,16 @@ import androidx.camera.core.ImageProxy
 
 class FrameInfoAnalyzer(
     private val fpsCounter: FpsCounter = FpsCounter(),
-    private val minEmitIntervalNanos: Long = 250_000_000L, // tối đa 4 lần/giây
+    private val minEmitIntervalNanos: Long = 250_000_000L,
     private val onFrameInfo: (FrameInfo) -> Unit,
 ) : ImageAnalysis.Analyzer {
 
     private var lastEmitNanos: Long? = null
 
     override fun analyze(image: ImageProxy) {
-        try {
+        image.use { image ->
             val timestamp = image.imageInfo.timestamp
-            val fps = fpsCounter.onFrame(timestamp)   // đếm MỌI frame
+            val fps = fpsCounter.onFrame(timestamp)
 
             val last = lastEmitNanos
             if (last == null || timestamp - last >= minEmitIntervalNanos) {
@@ -28,8 +28,6 @@ class FrameInfoAnalyzer(
                     )
                 )
             }
-        } finally {
-            image.close()   // luôn trả "khay" cho camera
         }
     }
 

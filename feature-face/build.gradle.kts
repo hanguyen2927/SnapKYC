@@ -40,4 +40,6 @@ dependencies {
     implementation(libs.androidx.hilt.navigation.compose)
 
     androidTestImplementation(libs.androidx.espresso.core)
+    androidTestImplementation(libs.androidx.junit)
+
 }
