@@ -12,7 +12,7 @@ class FrameInfoAnalyzer(
     private var lastEmitNanos: Long? = null
 
     override fun analyze(image: ImageProxy) {
-        image.use { image ->
+        try {
             val timestamp = image.imageInfo.timestamp
             val fps = fpsCounter.onFrame(timestamp)
 
@@ -28,6 +28,8 @@ class FrameInfoAnalyzer(
                     )
                 )
             }
+        } finally {
+            image.close()   // luôn trả "khay" cho camera
         }
     }
 
