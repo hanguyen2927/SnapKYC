@@ -43,6 +43,7 @@ dependencies {
     implementation(project(":feature-scan"))
     implementation(project(":feature-face"))
     implementation(platform(libs.androidx.compose.bom))
+    androidTestImplementation(platform(libs.androidx.compose.bom))
 
     implementation(libs.androidx.navigation.compose)
     implementation(libs.androidx.lifecycle.runtime.compose)
