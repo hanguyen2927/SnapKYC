@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Scan screen -->
+    <string name="scan_title">Scan your ID card</string>
+    <string name="scan_continue_to_selfie">Continue to selfie</string>
+
+    <!-- Camera permission -->
+    <string name="camera_permission_rationale_initial">SnapKYC needs the camera to scan your ID card. Photos are processed on-device only.</string>
+    <string name="camera_permission_rationale_denied">Cannot scan your ID card without camera access.</string>
+    <string name="camera_permission_allow">Allow camera</string>
+    <string name="camera_permission_retry">Try again</string>
+    <string name="camera_permission_permanently_denied">Camera permission is turned off. Please enable it in Settings.</string>
+    <string name="camera_permission_open_settings">Open Settings</string>
+
+    <!-- Camera debug overlay -->
+    <string name="camera_frame_info">%1$d×%2$d · rot %3$d · %4$d fps</string>
+</resources>

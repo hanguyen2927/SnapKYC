@@ -56,4 +56,7 @@ dependencies {
 
     // Hilt + Navigation Compose (skip if already present)
     implementation(libs.androidx.hilt.navigation.compose)
+
+    // MLKit
+    implementation(libs.mlkit.text.recognition)
 }
