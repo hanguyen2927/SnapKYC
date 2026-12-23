@@ -10,7 +10,7 @@ class FrameToViewMapperTest {
         FrameToViewMapper(imageW = 720f, imageH = 1280f, viewW = viewW, viewH = viewH)
 
     /** Maps a single point by using a box with zero width and height. */
-    private fun FrameToViewMapper.actual(x: Float, y: Float): TextBox =
+    private fun FrameToViewMapper.mapPoint(x: Float, y: Float): TextBox =
         map(TextBox(left = x, top = y, right = x, bottom = y))
 
     private fun assertPoint(expectedX: Float, expectedY: Float, actual: TextBox) {
@@ -22,7 +22,7 @@ class FrameToViewMapperTest {
     fun `same aspect ratio only scales`() {
         // view 1080x1920, point (360, 640) -> (540, 960)
         val mapper = mapperFor(1080f, 1920f)
-        val actual = mapper.actual(360f, 640f)
+        val actual = mapper.mapPoint(360f, 640f)
         assertPoint(540f, 960f, actual)
     }
 
@@ -30,7 +30,7 @@ class FrameToViewMapperTest {
     fun `image center maps to view center when sides are cropped`() {
         // view 1080x2340, point (360, 640) -> (540, 1170)
         val mapper = mapperFor(1080f, 2340f)
-        val actual = mapper.actual(360f, 640f)
+        val actual = mapper.mapPoint(360f, 640f)
         assertPoint(540f, 1170f, actual)
     }
 
@@ -38,7 +38,7 @@ class FrameToViewMapperTest {
     fun `taller view crops left and right`() {
         // view 1080x2340, point (100, 200) -> (64.7, 365.6)
         val mapper = mapperFor(1080f, 2340f)
-        val actual = mapper.actual(100f, 200f)
+        val actual = mapper.mapPoint(100f, 200f)
         assertPoint(64.7f, 365.6f, actual)
     }
 
@@ -46,7 +46,7 @@ class FrameToViewMapperTest {
     fun `wider view crops top and bottom`() {
         // view 1080x1600, point (0, 0) -> (0, -160)
         val mapper = mapperFor(1080f, 1600f)
-        val actual = mapper.actual(0f, 0f)
+        val actual = mapper.mapPoint(0f, 0f)
         assertPoint(0f, -160f, actual)
     }
 
