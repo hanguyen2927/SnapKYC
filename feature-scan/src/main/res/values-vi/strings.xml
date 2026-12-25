@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Scan screen -->
+    <string name="scan_title">Quét CCCD của bạn</string>
+    <string name="scan_continue_to_selfie">Tiếp tục chụp ảnh chân dung</string>
+
+    <!-- Camera permission -->
+    <string name="camera_permission_rationale_initial">SnapKYC cần camera để quét CCCD. Ảnh chỉ xử lý trên máy.</string>
+    <string name="camera_permission_rationale_denied">Không có camera thì không quét được CCCD.</string>
+    <string name="camera_permission_allow">Cho phép camera</string>
+    <string name="camera_permission_retry">Thử lại</string>
+    <string name="camera_permission_permanently_denied">Quyền camera đang bị tắt. Hãy bật lại trong Cài đặt.</string>
+    <string name="camera_permission_open_settings">Mở Cài đặt</string>
+
+    <!-- Camera debug overlay -->
+    <string name="camera_frame_info">%1$d×%2$d · xoay %3$d · %4$d fps</string>
+</resources>

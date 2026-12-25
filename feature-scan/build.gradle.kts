@@ -54,6 +54,8 @@ dependencies {
     implementation(libs.androidx.camera.lifecycle)
     implementation(libs.androidx.camera.compose)
 
-    // Hilt + Navigation Compose (skip if already present)
     implementation(libs.androidx.hilt.navigation.compose)
+
+    // MLKit
+    implementation(libs.mlkit.text.recognition)
 }

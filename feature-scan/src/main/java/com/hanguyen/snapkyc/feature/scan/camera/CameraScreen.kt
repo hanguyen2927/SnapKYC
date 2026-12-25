@@ -33,6 +33,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.core.app.ActivityCompat
@@ -42,6 +43,7 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LifecycleEventEffect
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.hanguyen.snapkyc.feature.scan.R
 import kotlin.math.roundToInt
 
 @Composable
@@ -76,17 +78,24 @@ fun CameraScreen(viewModel: CameraViewModel = hiltViewModel()) {
         CameraPermission.Granted -> CameraContent(viewModel)
         CameraPermission.NotAsked,
         CameraPermission.Denied -> PermissionContent(
-            message = if (permission == CameraPermission.NotAsked)
-                "SnapKYC cần camera để quét CCCD. Ảnh chỉ xử lý trên máy."
-            else
-                "Không có camera thì không quét được CCCD.",
-            buttonText = if (permission == CameraPermission.NotAsked) "Cho phép camera" else "Thử lại",
+            message = stringResource(
+                if (permission == CameraPermission.NotAsked)
+                    R.string.camera_permission_rationale_initial
+                else
+                    R.string.camera_permission_rationale_denied
+            ),
+            buttonText = stringResource(
+                if (permission == CameraPermission.NotAsked)
+                    R.string.camera_permission_allow
+                else
+                    R.string.camera_permission_retry
+            ),
             onClick = { launcher.launch(Manifest.permission.CAMERA) },
         )
 
         CameraPermission.PermanentlyDenied -> PermissionContent(
-            message = "Quyền camera đang bị tắt. Hãy bật lại trong Settings.",
-            buttonText = "Mở Settings",
+            message = stringResource(R.string.camera_permission_permanently_denied),
+            buttonText = stringResource(R.string.camera_permission_open_settings),
             onClick = { context.openAppSettings() },
         )
     }
@@ -115,9 +124,18 @@ internal fun CameraPreview(uiState: CameraUiState, modifier: Modifier = Modifier
         uiState.surfaceRequest?.let {
             CameraXViewfinder(surfaceRequest = it, modifier = Modifier.fillMaxSize())
         }
+        uiState.ocr?.let {
+            OcrOverlay(ocr = it, modifier = Modifier.fillMaxSize())
+        }
         uiState.frameInfo?.let { info ->
             Text(
-                text = "${info.width}×${info.height} · rot ${info.rotation} · ${info.fps.roundToInt()} fps",
+                text = stringResource(
+                    R.string.camera_frame_info,
+                    info.width,
+                    info.height,
+                    info.rotation,
+                    info.fps.roundToInt(),
+                ),
                 color = Color.White,
                 style = MaterialTheme.typography.labelMedium,
                 modifier = Modifier
